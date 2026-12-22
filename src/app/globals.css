@@ -5475,3 +5475,208 @@ button.lg-split-btn {
     padding: 28px 20px;
   }
 }
+
+/* =========================================================
+   Site Footer — Obsidian-Burgundy Apple Liquid Glass
+   ========================================================= */
+
+.sf-wrap {
+  position: relative;
+  overflow: hidden;
+  color: #f6f1f4;
+  padding: 78px 0 34px;
+  margin-top: 28px;
+  background:
+    radial-gradient(ellipse 52% 68% at 14% 12%, rgba(196, 68, 102, 0.24) 0%, transparent 66%),
+    radial-gradient(ellipse 46% 62% at 88% 82%, rgba(255, 224, 236, 0.1) 0%, rgba(140, 44, 72, 0.18) 44%, transparent 72%),
+    linear-gradient(180deg, #12080d 0%, #090407 100%);
+  border-top: 1px solid rgba(255, 220, 232, 0.12);
+}
+
+.sf-glow {
+  position: absolute;
+  left: 50%;
+  top: -120px;
+  transform: translateX(-50%);
+  width: min(820px, 90%);
+  height: 220px;
+  background: radial-gradient(circle, rgba(235, 134, 162, 0.16) 0%, transparent 70%);
+  filter: blur(42px);
+  pointer-events: none;
+}
+
+.sf-inner {
+  position: relative;
+  z-index: 2;
+}
+
+.sf-grid {
+  display: grid;
+  grid-template-columns: minmax(250px, 1.35fr) repeat(2, minmax(140px, 0.72fr)) minmax(230px, 1.05fr);
+  gap: 44px;
+  align-items: start;
+}
+
+.sf-logo-link {
+  display: inline-block;
+  margin-bottom: 16px;
+}
+
+.sf-logo-img {
+  height: 36px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+
+.sf-tagline {
+  margin: 0 0 20px;
+  max-width: 310px;
+  font-size: 13px;
+  line-height: 1.66;
+  color: rgba(246, 241, 244, 0.66);
+}
+
+.sf-tagline strong {
+  color: #fff;
+  font-weight: 700;
+}
+
+.sf-incubated-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #ffe3ec;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 224, 236, 0.18);
+  backdrop-filter: blur(12px);
+}
+
+.sf-incubated-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #f29ab4;
+  box-shadow: 0 0 0 4px rgba(242, 154, 180, 0.2);
+}
+
+.sf-col h4 {
+  margin: 4px 0 16px;
+  font-family: Manrope, -apple-system, sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #f0abc0;
+}
+
+.sf-col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.sf-col a {
+  font-size: 13px;
+  color: rgba(246, 241, 244, 0.72);
+  transition: color 0.2s ease, transform 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sf-col a:hover {
+  color: #fff;
+}
+
+.sf-ext svg {
+  color: #f0abc0;
+}
+
+.sf-contact-list svg {
+  color: #f0abc0;
+  flex-shrink: 0;
+}
+
+.sf-loc {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: rgba(246, 241, 244, 0.6);
+}
+
+.sf-cta-slot {
+  margin-top: 20px;
+}
+
+/* Subtle Oversized Editorial Sign-Off */
+.sf-wordmark {
+  margin: 56px 0 22px;
+  font-family: Manrope, -apple-system, sans-serif;
+  font-size: clamp(44px, 11.2vw, 152px);
+  line-height: 0.88;
+  letter-spacing: -0.06em;
+  font-weight: 800;
+  text-align: center;
+  user-select: none;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 242, 247, 0.18) 0%,
+    rgba(255, 224, 236, 0.03) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Bottom Legal Bar */
+.sf-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255, 224, 236, 0.12);
+  font-size: 12px;
+  color: rgba(246, 241, 244, 0.56);
+}
+
+.sf-bottom-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+@media (max-width: 980px) {
+  .sf-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 36px;
+  }
+}
+
+@media (max-width: 560px) {
+  .sf-wrap {
+    padding: 58px 0 26px;
+  }
+  .sf-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .sf-wordmark {
+    margin: 40px 0 18px;
+  }
+  .sf-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

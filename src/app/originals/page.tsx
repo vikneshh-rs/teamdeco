@@ -25,6 +25,7 @@ import {
   OriginalsFAQ,
   OriginalsProcess,
 } from "@/components/OriginalsClient";
+import { SiteFooter } from "@/components/SiteFooter";
 
 export const metadata: Metadata = {
   title: "DeCo Originals — Learn. Experiment. Build. Create.",
@@ -556,29 +557,10 @@ export default function OriginalsPage() {
               />
             </div>
           </div>
-
-          <footer className="lg-footer">
-            <Link href="/" className="lg-brand" aria-label="Design and Code Home">
-              <Image
-                src="/logo.png"
-                alt="DeCo - Crafting Digital Excellence"
-                width={86}
-                height={34}
-                className="lg-footer-logo"
-              />
-            </Link>
-            <span>
-              © {new Date().getFullYear()} DeCo Originals · A Learning &amp;
-              Innovation Initiative by DeCo
-            </span>
-            <div className="lg-footer-links">
-              <Link href="/">Home</Link>
-              <Link href="/#services">Services</Link>
-              <Link href="/internships">Internships</Link>
-            </div>
-          </footer>
         </div>
       </section>
+
+      <SiteFooter />
     </main>
   );
 }

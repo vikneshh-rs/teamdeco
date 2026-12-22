@@ -18,6 +18,7 @@ import { ProcessJourney } from "@/components/ProcessJourney";
 import { AboutSection } from "@/components/AboutSection";
 import { ServicesUniverse } from "@/components/ServicesUniverse";
 import { DeCoOriginals } from "@/components/DeCoOriginals";
+import { SiteFooter } from "@/components/SiteFooter";
 
 export default function Home() {
   return (
@@ -343,27 +344,10 @@ export default function Home() {
               />
             </div>
           </div>
-
-          <footer className="lg-footer">
-            <Link href="/" className="lg-brand" aria-label="Design and Code Home">
-              <Image
-                src="/logo.png"
-                alt="DeCo - Crafting Digital Excellence"
-                width={86}
-                height={34}
-                className="lg-footer-logo"
-              />
-            </Link>
-            <span>© {new Date().getFullYear()} Design and Code</span>
-            <div className="lg-footer-links">
-              <a href="#services">Services</a>
-              <Link href="/originals">Originals</Link>
-              <Link href="/internships">Internships</Link>
-              <Link href="/manage">Team access</Link>
-            </div>
-          </footer>
         </div>
       </section>
+
+      <SiteFooter />
     </main>
   );
 }

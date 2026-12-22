@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowLeft, Briefcase, Cpu, Layers3, Sparkles } from "lucide-react";
 import { InternshipForm } from "@/components/InternshipForm";
+import { SiteFooter } from "@/components/SiteFooter";
 
 export const metadata: Metadata = {
   title: "Internships — DeCo × AIC-PECF",
@@ -133,27 +134,7 @@ export default function InternshipsPage() {
         </div>
       </section>
 
-      <section className="lg-cta-section">
-        <div className="lg-container">
-          <footer className="lg-footer">
-            <Link href="/" className="lg-brand" aria-label="Design and Code Home">
-              <Image
-                src="/logo.png"
-                alt="DeCo - Crafting Digital Excellence"
-                width={86}
-                height={34}
-                className="lg-footer-logo"
-              />
-            </Link>
-            <span>© {new Date().getFullYear()} DeCo × AIC-PECF Internships</span>
-            <div className="lg-footer-links">
-              <Link href="/">Home</Link>
-              <Link href="/originals">Originals</Link>
-              <Link href="/manage">Team access</Link>
-            </div>
-          </footer>
-        </div>
-      </section>
+      <SiteFooter />
     </main>
   );
 }
