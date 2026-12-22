@@ -61,3 +61,37 @@ values
   ('DC-7F3K9P2Q', 'Testing & quality assurance', 'Phase 04', 'upcoming', 'Functional and responsive testing', 4),
   ('DC-7F3K9P2Q', 'Final delivery', 'Phase 05', 'upcoming', 'Handover and launch', 5)
 on conflict do nothing;
+
+-- 8. Consultation / "Discuss your idea" Inquiries Table
+create table if not exists public.inquiries (
+  id uuid primary key default gen_random_uuid(),
+  name text not null,
+  business text not null,
+  whatsapp text not null,
+  idea text not null,
+  created_at timestamptz not null default timezone('utc'::text, now())
+);
+
+alter table public.inquiries disable row level security;
+
+-- 9. DeCo x AIC-PECF Internship Applications Table
+create table if not exists public.internship_applications (
+  id text primary key, -- e.g. 'INT-A1B2C3'
+  name text not null,
+  age integer not null,
+  gender text not null,
+  contact text not null,
+  college text not null,
+  degree text not null,
+  domain text not null,
+  duration text not null,
+  resume_name text not null,
+  resume_type text not null,
+  resume_data text not null,
+  linkedin text,
+  github text,
+  favorite_character text not null,
+  created_at timestamptz not null default timezone('utc'::text, now())
+);
+
+alter table public.internship_applications disable row level security;

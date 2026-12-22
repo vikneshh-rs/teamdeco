@@ -15,8 +15,10 @@ import {
 } from "lucide-react";
 import { verifyAdminSession } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
+import { listInternshipApplications } from "@/lib/internship-store";
 import { logoutAction, createProjectAction, updateProjectAction } from "../actions";
 import { DeleteProjectButton } from "./DeleteProjectButton";
+import { DashboardInternships } from "@/components/DashboardInternships";
 
 interface DashboardProject {
   id: string;
@@ -48,6 +50,7 @@ export default async function AdminDashboard({
 
   let projects: DashboardProject[] = [];
   let dbError: string | null = null;
+  const internships = await listInternshipApplications();
 
   if (isSupabaseConfigured) {
     try {
@@ -584,6 +587,9 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-public-key`}
             </div>
           </form>
         </section>
+
+        {/* Internship Applications */}
+        <DashboardInternships applications={internships} />
       </section>
     </main>
   );
