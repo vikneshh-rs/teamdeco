@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Team DeCo — Project Portal",
-  description: "Track project progress, milestones and live deployments with Team DeCo.",
+  title: "Design and Code",
+  description:
+    "Design and Code (DeCo) — A technology, design and digital innovation studio building custom software, apps, brand experiences and AI automations.",
   icons: {
     icon: [
       { url: "/favicon.ico" },

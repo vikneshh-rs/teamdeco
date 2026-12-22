@@ -155,7 +155,7 @@ export default function OriginalsPage() {
       {/* Sticky Apple Liquid Glass Navbar */}
       <header className="lg-nav-wrap">
         <nav className="lg-nav" aria-label="DeCo Originals navigation">
-          <Link href="/" className="lg-brand" aria-label="Team DeCo Home">
+          <Link href="/" className="lg-brand" aria-label="Design and Code Home">
             <Image
               src="/logo.png"
               alt="DeCo - Crafting Digital Excellence"
@@ -558,7 +558,7 @@ export default function OriginalsPage() {
           </div>
 
           <footer className="lg-footer">
-            <Link href="/" className="lg-brand" aria-label="Team DeCo Home">
+            <Link href="/" className="lg-brand" aria-label="Design and Code Home">
               <Image
                 src="/logo.png"
                 alt="DeCo - Crafting Digital Excellence"
@@ -574,7 +574,7 @@ export default function OriginalsPage() {
             <div className="lg-footer-links">
               <Link href="/">Home</Link>
               <Link href="/#services">Services</Link>
-              <Link href="/client">Client portal</Link>
+              <Link href="/internships">Internships</Link>
             </div>
           </footer>
         </div>

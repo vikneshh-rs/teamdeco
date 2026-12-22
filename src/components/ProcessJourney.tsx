@@ -1,9 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
 import {
-  ArrowUpRight,
   CalendarDays,
   CheckCircle2,
   Code2,
@@ -89,14 +87,13 @@ export function ProcessJourney() {
           </div>
         </div>
 
-        {/* Dedicated Client Portal Liquid Glass Callout */}
-        <Link href="/client" className="lg-portal-glass">
+        {/* Dedicated Client Portal Liquid Glass Callout (info only) */}
+        <div className="lg-portal-glass">
           <div className="lg-portal-glass-head">
             <span className="lg-portal-live">
               <span className="lg-portal-dot" aria-hidden="true" />
               Client Portal included
             </span>
-            <ArrowUpRight size={15} className="lg-portal-arrow" />
           </div>
           <p className="lg-portal-copy">
             Every project comes with a dedicated Client Portal so you can track
@@ -113,7 +110,7 @@ export function ProcessJourney() {
               <CalendarDays size={12} /> Dates
             </span>
           </div>
-        </Link>
+        </div>
       </div>
 
       {/* Right Curved Arc of Animated Liquid Glass Step Capsules */}

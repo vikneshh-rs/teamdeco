@@ -25,7 +25,7 @@ export default function Home() {
       {/* Sticky Apple Liquid Glass Navigation */}
       <header className="lg-nav-wrap">
         <nav className="lg-nav" aria-label="Primary navigation">
-          <Link href="/" className="lg-brand" aria-label="Team DeCo Home">
+          <Link href="/" className="lg-brand" aria-label="Design and Code Home">
             <Image
               src="/logo.png"
               alt="DeCo - Crafting Digital Excellence"
@@ -42,13 +42,9 @@ export default function Home() {
             <a href="#work">Capabilities</a>
             <a href="#standards">Why DeCo</a>
             <a href="#originals">Originals</a>
-            <Link href="/client">Client portal</Link>
           </div>
 
           <div className="lg-nav-actions">
-            <Link href="/client" className="lg-nav-ghost">
-              Track project
-            </Link>
             <a href="mailto:hello@teamdeco.in" className="lg-nav-pill">
               Start project
             </a>
@@ -345,14 +341,11 @@ export default function Home() {
                 variant="solid"
                 icon="up-right"
               />
-              <Link href="/client" className="lg-cta-secondary">
-                Open client portal <ArrowUpRight size={15} />
-              </Link>
             </div>
           </div>
 
           <footer className="lg-footer">
-            <Link href="/" className="lg-brand" aria-label="Team DeCo Home">
+            <Link href="/" className="lg-brand" aria-label="Design and Code Home">
               <Image
                 src="/logo.png"
                 alt="DeCo - Crafting Digital Excellence"
@@ -361,10 +354,11 @@ export default function Home() {
                 className="lg-footer-logo"
               />
             </Link>
-            <span>© {new Date().getFullYear()} Team DeCo</span>
+            <span>© {new Date().getFullYear()} Design and Code</span>
             <div className="lg-footer-links">
               <a href="#services">Services</a>
-              <Link href="/client">Client portal</Link>
+              <Link href="/originals">Originals</Link>
+              <Link href="/internships">Internships</Link>
               <Link href="/manage">Team access</Link>
             </div>
           </footer>

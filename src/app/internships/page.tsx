@@ -33,7 +33,7 @@ export default function InternshipsPage() {
     <main className="lg-page int-page">
       <header className="lg-nav-wrap">
         <nav className="lg-nav" aria-label="Internships navigation">
-          <Link href="/" className="lg-brand" aria-label="Team DeCo Home">
+          <Link href="/" className="lg-brand" aria-label="Design and Code Home">
             <Image
               src="/logo.png"
               alt="DeCo - Crafting Digital Excellence"
@@ -48,7 +48,6 @@ export default function InternshipsPage() {
             <Link href="/#about">About</Link>
             <Link href="/#services">Services</Link>
             <Link href="/originals">Originals</Link>
-            <Link href="/client">Client portal</Link>
           </div>
 
           <div className="lg-nav-actions">
@@ -137,7 +136,7 @@ export default function InternshipsPage() {
       <section className="lg-cta-section">
         <div className="lg-container">
           <footer className="lg-footer">
-            <Link href="/" className="lg-brand" aria-label="Team DeCo Home">
+            <Link href="/" className="lg-brand" aria-label="Design and Code Home">
               <Image
                 src="/logo.png"
                 alt="DeCo - Crafting Digital Excellence"
