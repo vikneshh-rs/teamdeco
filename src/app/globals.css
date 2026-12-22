@@ -268,63 +268,13 @@
 .lg-hero-glow {
   position: absolute;
   left: 50%;
-  bottom: 0%;
-  width: min(820px, 90%);
-  height: 82%;
+  bottom: 4%;
+  width: min(760px, 84%);
+  height: 75%;
   transform: translate3d(calc(-50% + var(--px) * -12px), calc(var(--py) * -8px), 0);
-  background: radial-gradient(
-    circle,
-    rgba(232, 122, 154, 0.42) 0%,
-    rgba(246, 178, 200, 0.22) 42%,
-    rgba(255, 255, 255, 0) 70%
-  );
-  filter: blur(48px);
+  background: radial-gradient(circle, rgba(226, 150, 172, 0.34) 0%, rgba(255, 255, 255, 0) 68%);
+  filter: blur(42px);
   pointer-events: none;
-  animation: lgBloomPulse 8.5s ease-in-out infinite;
-}
-
-.lg-hero-glow-secondary {
-  position: absolute;
-  left: 44%;
-  bottom: 12%;
-  width: min(560px, 68%);
-  height: 62%;
-  transform: translateX(-50%);
-  background: radial-gradient(
-    circle,
-    rgba(255, 214, 228, 0.52) 0%,
-    rgba(220, 96, 132, 0.2) 46%,
-    transparent 74%
-  );
-  filter: blur(52px);
-  pointer-events: none;
-  animation: lgGlowDrift 12s ease-in-out infinite alternate;
-}
-
-@keyframes lgBloomPulse {
-  0%, 100% {
-    opacity: 0.72;
-    filter: blur(48px) saturate(1);
-  }
-  50% {
-    opacity: 1;
-    filter: blur(40px) saturate(1.22);
-  }
-}
-
-@keyframes lgGlowDrift {
-  0% {
-    transform: translate(-54%, 4%) scale(0.94);
-    opacity: 0.62;
-  }
-  50% {
-    transform: translate(-44%, -6%) scale(1.12);
-    opacity: 0.96;
-  }
-  100% {
-    transform: translate(-50%, 0%) scale(1);
-    opacity: 0.75;
-  }
 }
 
 .lg-hero-sculpture-wrap {
@@ -344,101 +294,6 @@
   object-fit: cover;
   object-position: center bottom;
   mix-blend-mode: multiply;
-  transform-origin: center 78%;
-  will-change: transform, filter;
-  animation: lgFloralCinema 16s ease-in-out infinite;
-}
-
-@keyframes lgFloralCinema {
-  0% {
-    transform: scale(1) translate3d(0, 0, 0) rotate(0deg);
-    filter: brightness(1) contrast(1.01) saturate(1.04);
-  }
-  33% {
-    transform: scale(1.055) translate3d(10px, -6px, 0) rotate(0.9deg);
-    filter: brightness(1.06) contrast(1.05) saturate(1.22);
-  }
-  66% {
-    transform: scale(1.04) translate3d(-10px, -4px, 0) rotate(-0.8deg);
-    filter: brightness(1.03) contrast(1.03) saturate(1.16);
-  }
-  100% {
-    transform: scale(1) translate3d(0, 0, 0) rotate(0deg);
-    filter: brightness(1) contrast(1.01) saturate(1.04);
-  }
-}
-
-.lg-hero-light-sweep {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    115deg,
-    transparent 24%,
-    rgba(255, 224, 236, 0.32) 45%,
-    rgba(255, 255, 255, 0.42) 50%,
-    rgba(235, 146, 174, 0.22) 55%,
-    transparent 76%
-  );
-  mix-blend-mode: soft-light;
-  animation: lgLightSweep 9.5s ease-in-out infinite;
-  pointer-events: none;
-}
-
-@keyframes lgLightSweep {
-  0% {
-    transform: translateX(-55%);
-    opacity: 0;
-  }
-  20% {
-    opacity: 0.9;
-  }
-  80% {
-    opacity: 0.85;
-  }
-  100% {
-    transform: translateX(55%);
-    opacity: 0;
-  }
-}
-
-.lg-hero-motes {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 3;
-}
-
-.lg-hero-motes span {
-  position: absolute;
-  border-radius: 50%;
-  background: radial-gradient(circle, #fff 0%, rgba(240, 152, 180, 0.7) 60%, transparent 100%);
-  box-shadow: 0 0 14px rgba(232, 128, 160, 0.65);
-  opacity: 0;
-  animation: lgMoteFloat 9s ease-in-out infinite;
-}
-
-.lg-hero-motes .m1 { width: 8px; height: 8px; left: 32%; bottom: 18%; animation-delay: 0s; animation-duration: 9.5s; }
-.lg-hero-motes .m2 { width: 6px; height: 6px; left: 46%; bottom: 12%; animation-delay: 1.8s; animation-duration: 11s; }
-.lg-hero-motes .m3 { width: 10px; height: 10px; left: 58%; bottom: 20%; animation-delay: 3.1s; animation-duration: 10s; }
-.lg-hero-motes .m4 { width: 5px; height: 5px; left: 66%; bottom: 26%; animation-delay: 4.5s; animation-duration: 8.5s; }
-.lg-hero-motes .m5 { width: 7px; height: 7px; left: 40%; bottom: 30%; animation-delay: 2.3s; animation-duration: 12s; }
-.lg-hero-motes .m6 { width: 6px; height: 6px; left: 54%; bottom: 38%; animation-delay: 5.2s; animation-duration: 9.2s; }
-
-@keyframes lgMoteFloat {
-  0% {
-    transform: translateY(18px) scale(0.7);
-    opacity: 0;
-  }
-  25% {
-    opacity: 0.75;
-  }
-  70% {
-    opacity: 0.5;
-  }
-  100% {
-    transform: translateY(-96px) translateX(18px) scale(1.15);
-    opacity: 0;
-  }
 }
 
 /* Scroll Down Glass Pill */
@@ -1270,74 +1125,7 @@ button.lg-split-btn {
   object-fit: cover;
   object-position: right center;
   mix-blend-mode: multiply;
-  transform-origin: 78% 52%;
-  will-change: transform, filter;
-  animation: lgPetalCinema 18s ease-in-out infinite;
-}
-
-@keyframes lgPetalCinema {
-  0% {
-    transform: scale(1.02) translate3d(0, 0, 0) rotate(0deg);
-    filter: brightness(1.02) saturate(1.08);
-  }
-  40% {
-    transform: scale(1.09) translate3d(-12px, -8px, 0) rotate(-1.1deg);
-    filter: brightness(1.08) saturate(1.3);
-  }
-  75% {
-    transform: scale(1.05) translate3d(8px, 6px, 0) rotate(0.7deg);
-    filter: brightness(1.05) saturate(1.22);
-  }
-  100% {
-    transform: scale(1.02) translate3d(0, 0, 0) rotate(0deg);
-    filter: brightness(1.02) saturate(1.08);
-  }
-}
-
-.lg-standards-bloom {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    ellipse 52% 60% at 80% 50%,
-    rgba(255, 198, 218, 0.34) 0%,
-    rgba(220, 108, 142, 0.16) 44%,
-    transparent 74%
-  );
-  mix-blend-mode: screen;
-  animation: lgBloomPulse 9s ease-in-out infinite;
-  pointer-events: none;
-}
-
-.lg-standards-glow-orb {
-  position: absolute;
-  right: 8%;
-  top: 22%;
-  width: 420px;
-  height: 420px;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgba(232, 118, 152, 0.28) 0%,
-    rgba(248, 186, 206, 0.14) 46%,
-    transparent 74%
-  );
-  filter: blur(52px);
-  pointer-events: none;
-  z-index: 1;
-  animation: lgGlowDrift 14s ease-in-out infinite alternate;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .lg-hero-glow,
-  .lg-hero-glow-secondary,
-  .lg-hero-sculpture,
-  .lg-hero-light-sweep,
-  .lg-hero-motes span,
-  .lg-standards-petal,
-  .lg-standards-bloom,
-  .lg-standards-glow-orb {
-    animation: none !important;
-  }
+  filter: brightness(1.03) saturate(1.06);
 }
 
 .lg-standards-inner {
