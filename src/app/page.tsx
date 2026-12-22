@@ -81,6 +81,7 @@ export default function Home() {
 
           <HeroParallaxStage>
             <div className="lg-hero-glow" aria-hidden="true" />
+            <div className="lg-hero-glow-secondary" aria-hidden="true" />
             <div className="lg-hero-sculpture-wrap" aria-hidden="true">
               <Image
                 src="/hero-sculpture.jpg"
@@ -90,6 +91,15 @@ export default function Home() {
                 sizes="(max-width: 768px) 100vw, 1280px"
                 className="lg-hero-sculpture"
               />
+              <div className="lg-hero-light-sweep" />
+            </div>
+            <div className="lg-hero-motes" aria-hidden="true">
+              <span className="m1" />
+              <span className="m2" />
+              <span className="m3" />
+              <span className="m4" />
+              <span className="m5" />
+              <span className="m6" />
             </div>
 
             {/* Bottom Center Liquid Glass Scroll Pill */}
@@ -237,7 +247,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Frosted Liquid Glass Cards Over Ambient 3D Blossom */}
+      {/* Frosted Liquid Glass Cards Over Living Glowing 3D Blossom */}
       <section className="lg-standards-section" id="standards">
         <div className="lg-standards-bg" aria-hidden="true">
           <Image
@@ -247,7 +257,9 @@ export default function Home() {
             sizes="100vw"
             className="lg-standards-petal"
           />
+          <div className="lg-standards-bloom" />
         </div>
+        <div className="lg-standards-glow-orb" aria-hidden="true" />
 
         <div className="lg-container lg-standards-inner">
           <ProcessJourney />
