@@ -1,6 +1,7 @@
 import { promises as fs } from "fs";
 import path from "path";
 import { createClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/admin";
 
 export interface InternshipApplication {
   id: string;
@@ -109,9 +110,13 @@ export async function saveInternshipApplication(
 export async function listInternshipApplications(): Promise<
   InternshipApplication[]
 > {
-  if (isSupabaseConfigured()) {
+  if (
+    process.env.NEXT_PUBLIC_SUPABASE_URL &&
+    (process.env.SUPABASE_SERVICE_ROLE_KEY ||
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY)
+  ) {
     try {
-      const supabase = await createClient();
+      const supabase = createAdminClient() || (await createClient());
       if (supabase) {
         const { data, error } = await supabase
           .from("internship_applications")

@@ -1,6 +1,7 @@
 import { promises as fs } from "fs";
 import path from "path";
 import { createClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/admin";
 
 export interface InquiryRecord {
   id: string;
@@ -58,9 +59,13 @@ export async function saveInquiry(record: InquiryRecord): Promise<boolean> {
 }
 
 export async function listInquiries(): Promise<InquiryRecord[]> {
-  if (isSupabaseConfigured()) {
+  if (
+    process.env.NEXT_PUBLIC_SUPABASE_URL &&
+    (process.env.SUPABASE_SERVICE_ROLE_KEY ||
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY)
+  ) {
     try {
-      const supabase = await createClient();
+      const supabase = createAdminClient() || (await createClient());
       if (supabase) {
         const { data, error } = await supabase
           .from("inquiries")

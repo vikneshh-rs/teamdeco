@@ -1,6 +1,7 @@
 import { promises as fs } from "fs";
 import path from "path";
 import { createClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/admin";
 
 export interface PageViewEvent {
   id: string;
@@ -89,6 +90,14 @@ function isSupabaseConfigured() {
   return Boolean(
     process.env.NEXT_PUBLIC_SUPABASE_URL &&
       process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+  );
+}
+
+function isSupabaseReadConfigured() {
+  return Boolean(
+    process.env.NEXT_PUBLIC_SUPABASE_URL &&
+      (process.env.SUPABASE_SERVICE_ROLE_KEY ||
+        process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY)
   );
 }
 
@@ -198,9 +207,9 @@ export async function getAnalyticsSummary(days = 14): Promise<AnalyticsSummary> 
   const cutoffMs = days > 0 ? Date.now() - days * 24 * 60 * 60 * 1000 : 0;
   const cutoffIso = cutoffMs > 0 ? new Date(cutoffMs).toISOString() : null;
 
-  if (isSupabaseConfigured()) {
+  if (isSupabaseReadConfigured()) {
     try {
-      const supabase = await createClient();
+      const supabase = createAdminClient() || (await createClient());
       if (supabase) {
         let pvQuery = supabase
           .from("analytics_page_views")
