@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import {
   ArrowRight,
+  Camera,
   CheckCircle2,
   Download,
   FileUp,
@@ -46,6 +47,10 @@ export function InternshipForm() {
   const [resumeType, setResumeType] = useState("");
   const [resumeData, setResumeData] = useState("");
 
+  const [photoName, setPhotoName] = useState("");
+  const [photoType, setPhotoType] = useState("");
+  const [photoData, setPhotoData] = useState("");
+
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [submittedApp, setSubmittedApp] =
@@ -79,6 +84,40 @@ export function InternshipForm() {
     reader.readAsDataURL(file);
   };
 
+  const handlePhotoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setError(null);
+    const file = e.target.files?.[0];
+    if (!file) {
+      setPhotoName("");
+      setPhotoType("");
+      setPhotoData("");
+      return;
+    }
+
+    if (!file.type.startsWith("image/")) {
+      setError("Please upload a valid image file (JPG, PNG, or WebP).");
+      e.target.value = "";
+      return;
+    }
+
+    if (file.size > 2 * 1024 * 1024) {
+      setError("Photo must be smaller than 2 MB.");
+      e.target.value = "";
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = () => {
+      setPhotoName(file.name);
+      setPhotoType(file.type || "image/jpeg");
+      setPhotoData(typeof reader.result === "string" ? reader.result : "");
+    };
+    reader.onerror = () => {
+      setError("Could not read the uploaded photo. Please try again.");
+    };
+    reader.readAsDataURL(file);
+  };
+
   const resetForm = () => {
     setName("");
     setAge("");
@@ -94,6 +133,9 @@ export function InternshipForm() {
     setResumeName("");
     setResumeType("");
     setResumeData("");
+    setPhotoName("");
+    setPhotoType("");
+    setPhotoData("");
     setError(null);
     setSubmittedApp(null);
   };
@@ -122,6 +164,11 @@ export function InternshipForm() {
       return;
     }
 
+    if (!photoData || !photoName) {
+      setError("Please upload your passport-size photo (JPG, PNG, or WebP).");
+      return;
+    }
+
     setSubmitting(true);
     try {
       const res = await fetch("/api/internships", {
@@ -139,6 +186,9 @@ export function InternshipForm() {
           resumeName,
           resumeType,
           resumeData,
+          photoName,
+          photoType,
+          photoData,
           linkedin: linkedin.trim(),
           github: github.trim(),
           favoriteCharacter: favoriteCharacter.trim(),
@@ -165,6 +215,16 @@ export function InternshipForm() {
         <div className="int-success-icon">
           <CheckCircle2 size={32} />
         </div>
+        {submittedApp.photo_data && (
+          <div className="int-success-photo-wrap">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={submittedApp.photo_data}
+              alt={submittedApp.name}
+              className="int-success-photo"
+            />
+          </div>
+        )}
         <span className="lg-light-eyebrow">APPLICATION RECEIVED</span>
         <h2>You&apos;re in the loop, {submittedApp.name.split(" ")[0]}.</h2>
         <p>
@@ -196,7 +256,9 @@ export function InternshipForm() {
           <button
             type="button"
             className="lg-split-btn"
-            onClick={() => downloadInternshipPDF(submittedApp)}
+            onClick={() => {
+              void downloadInternshipPDF(submittedApp);
+            }}
           >
             <span className="lg-split-label">
               <Download size={15} style={{ marginRight: 8 }} />
@@ -352,29 +414,66 @@ export function InternshipForm() {
         </div>
       </div>
 
-      {/* Resume Upload */}
-      <div className="int-field">
-        <label htmlFor="int-resume">Resume * (PDF, DOC, DOCX · max 4 MB)</label>
-        <label className="int-upload-box" htmlFor="int-resume">
-          <FileUp size={18} />
-          <div>
-            <strong>
-              {resumeName ? resumeName : "Click to upload your resume"}
-            </strong>
-            <span>
-              {resumeName
-                ? "Ready to submit · Click to replace"
-                : "PDF, DOC, or DOCX up to 4 MB"}
-            </span>
-          </div>
-          <input
-            id="int-resume"
-            type="file"
-            accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-            onChange={handleFileChange}
-            hidden
-          />
-        </label>
+      {/* Photo & Resume Uploads */}
+      <div className="int-grid-2">
+        <div className="int-field">
+          <label htmlFor="int-photo">Your Photo * (JPG, PNG, WebP · max 2 MB)</label>
+          <label className="int-upload-box int-photo-upload-box" htmlFor="int-photo">
+            {photoData ? (
+              /* eslint-disable-next-line @next/next/no-img-element */
+              <img
+                src={photoData}
+                alt="Applicant preview"
+                className="int-photo-preview"
+              />
+            ) : (
+              <span className="int-photo-placeholder" aria-hidden="true">
+                <Camera size={18} />
+              </span>
+            )}
+            <div>
+              <strong>
+                {photoName ? photoName : "Click to upload your photo"}
+              </strong>
+              <span>
+                {photoName
+                  ? "Shown in top-right of PDF · Click to replace"
+                  : "Clear front-facing photo (JPG, PNG, WebP)"}
+              </span>
+            </div>
+            <input
+              id="int-photo"
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              onChange={handlePhotoChange}
+              hidden
+            />
+          </label>
+        </div>
+
+        <div className="int-field">
+          <label htmlFor="int-resume">Resume * (PDF, DOC, DOCX · max 4 MB)</label>
+          <label className="int-upload-box" htmlFor="int-resume">
+            <FileUp size={18} />
+            <div>
+              <strong>
+                {resumeName ? resumeName : "Click to upload your resume"}
+              </strong>
+              <span>
+                {resumeName
+                  ? "Ready to submit · Click to replace"
+                  : "PDF, DOC, or DOCX up to 4 MB"}
+              </span>
+            </div>
+            <input
+              id="int-resume"
+              type="file"
+              accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+              onChange={handleFileChange}
+              hidden
+            />
+          </label>
+        </div>
       </div>
 
       {/* Optional Profiles */}

@@ -60,7 +60,24 @@ export function DashboardInternships({
                   listStyle: "none",
                 }}
               >
-                <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
+                <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+                  {app.photo_data && (
+                    /* eslint-disable-next-line @next/next/no-img-element */
+                    <img
+                      src={app.photo_data}
+                      alt={app.name}
+                      style={{
+                        width: "44px",
+                        height: "52px",
+                        borderRadius: "10px",
+                        objectFit: "cover",
+                        objectPosition: "center top",
+                        border: "1px solid var(--line)",
+                        flexShrink: 0,
+                      }}
+                    />
+                  )}
+                  <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
                   <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
                     <code
                       style={{
@@ -99,6 +116,7 @@ export function DashboardInternships({
                     {app.college} · {app.degree} · {app.contact}
                   </div>
                 </div>
+                </div>
 
                 <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
                   <button
@@ -108,7 +126,7 @@ export function DashboardInternships({
                     onClick={(e) => {
                       e.preventDefault();
                       e.stopPropagation();
-                      downloadInternshipPDF(app);
+                      void downloadInternshipPDF(app);
                     }}
                   >
                     <Download size={13} /> Export PDF

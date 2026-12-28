@@ -17,6 +17,7 @@ const ALLOWED_DOMAINS = [
 ];
 
 const MAX_RESUME_DATA_LENGTH = 6_000_000; // ~4.2 MB binary in base64
+const MAX_PHOTO_DATA_LENGTH = 3_200_000; // ~2.2 MB binary in base64
 
 export async function GET() {
   const isAuthenticated = await verifyAdminSession();
@@ -42,6 +43,9 @@ export async function POST(req: Request) {
     const resumeName = typeof body.resumeName === "string" ? body.resumeName.trim() : "";
     const resumeType = typeof body.resumeType === "string" ? body.resumeType.trim() : "";
     const resumeData = typeof body.resumeData === "string" ? body.resumeData : "";
+    const photoName = typeof body.photoName === "string" ? body.photoName.trim() : "";
+    const photoType = typeof body.photoType === "string" ? body.photoType.trim() : "";
+    const photoData = typeof body.photoData === "string" ? body.photoData : "";
     const linkedin = typeof body.linkedin === "string" ? body.linkedin.trim() : "";
     const github = typeof body.github === "string" ? body.github.trim() : "";
     const favoriteCharacter =
@@ -82,6 +86,27 @@ export async function POST(req: Request) {
       );
     }
 
+    if (!photoName || !photoData) {
+      return NextResponse.json(
+        { error: "Please upload your passport-size photo (JPG, PNG, or WebP)." },
+        { status: 400 }
+      );
+    }
+
+    if (!photoData.startsWith("data:image/")) {
+      return NextResponse.json(
+        { error: "Photo must be a valid image file (JPG, PNG, or WebP)." },
+        { status: 400 }
+      );
+    }
+
+    if (photoData.length > MAX_PHOTO_DATA_LENGTH) {
+      return NextResponse.json(
+        { error: "Photo file is too large. Please keep it under 2 MB." },
+        { status: 400 }
+      );
+    }
+
     const id = `INT-${randomBytes(3).toString("hex").toUpperCase()}`;
     const application: InternshipApplication = {
       id,
@@ -96,6 +121,9 @@ export async function POST(req: Request) {
       resume_name: resumeName,
       resume_type: resumeType || "application/pdf",
       resume_data: resumeData,
+      photo_name: photoName,
+      photo_type: photoType || "image/jpeg",
+      photo_data: photoData,
       linkedin: linkedin || undefined,
       github: github || undefined,
       favorite_character: favoriteCharacter,

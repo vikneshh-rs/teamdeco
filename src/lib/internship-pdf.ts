@@ -1,41 +1,129 @@
 import { jsPDF } from "jspdf";
 import type { InternshipApplication } from "@/lib/internship-store";
 
-export function downloadInternshipPDF(app: InternshipApplication) {
+/**
+ * Loads any browser-supported image data URL (JPG, PNG, WebP) onto a canvas,
+ * center-crops it to the target portrait aspect ratio so faces/subjects never
+ * stretch, and exports a high-resolution JPEG data URL for crisp jsPDF embedding.
+ */
+async function preparePortraitPhoto(
+  dataUrl: string,
+  targetW: number,
+  targetH: number
+): Promise<string | null> {
+  if (!dataUrl || typeof document === "undefined") return null;
+
+  return new Promise((resolve) => {
+    const img = new window.Image();
+    img.onload = () => {
+      try {
+        const scale = 3; // crisp ~300 DPI equivalent inside PDF
+        const canvas = document.createElement("canvas");
+        canvas.width = targetW * scale;
+        canvas.height = targetH * scale;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) {
+          resolve(null);
+          return;
+        }
+
+        // Fill clean white base in case PNG has transparency
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        const srcRatio = img.width / img.height;
+        const dstRatio = targetW / targetH;
+        let sx = 0;
+        let sy = 0;
+        let sw = img.width;
+        let sh = img.height;
+
+        if (srcRatio > dstRatio) {
+          // Image is wider than portrait box — crop sides evenly
+          sw = img.height * dstRatio;
+          sx = (img.width - sw) / 2;
+        } else {
+          // Image is taller — bias slightly upward so heads aren't clipped
+          sh = img.width / dstRatio;
+          sy = Math.max(0, (img.height - sh) * 0.25);
+        }
+
+        ctx.drawImage(img, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL("image/jpeg", 0.92));
+      } catch {
+        resolve(null);
+      }
+    };
+    img.onerror = () => resolve(null);
+    img.src = dataUrl;
+  });
+}
+
+export async function downloadInternshipPDF(app: InternshipApplication) {
   const doc = new jsPDF({ unit: "pt", format: "a4" });
   const pageWidth = doc.internal.pageSize.getWidth();
   const pageHeight = doc.internal.pageSize.getHeight();
   const margin = 46;
   const contentWidth = pageWidth - margin * 2;
 
+  const hasPhoto = Boolean(app.photo_data);
+  const photoW = 76;
+  const photoH = 92;
+  const photoX = pageWidth - margin - photoW;
+  const photoY = 20;
+  const headerHeight = hasPhoto ? 132 : 114;
+
   // Branded Burgundy Header Band
   doc.setFillColor(45, 14, 26);
-  doc.rect(0, 0, pageWidth, 114, "F");
+  doc.rect(0, 0, pageWidth, headerHeight, "F");
+
+  // Constrain left header text when photo is present so they never overlap
+  const headerTextMaxW = hasPhoto ? contentWidth - photoW - 24 : contentWidth;
 
   doc.setTextColor(244, 180, 198);
   doc.setFont("helvetica", "bold");
   doc.setFontSize(9);
-  doc.text("DECO  x  AIC-PECF  ·  INTERNSHIP APPLICATION", margin, 40);
+  doc.text("DECO  x  AIC-PECF  ·  INTERNSHIP APPLICATION", margin, 42);
 
   doc.setTextColor(255, 255, 255);
   doc.setFont("helvetica", "bold");
-  doc.setFontSize(22);
-  doc.text(app.name || "Internship Applicant", margin, 72);
+  doc.setFontSize(21);
+  const nameLines = doc.splitTextToSize(
+    app.name || "Internship Applicant",
+    headerTextMaxW
+  );
+  doc.text(nameLines.slice(0, 2), margin, 70);
 
+  const metaY = nameLines.length > 1 ? 108 : 94;
   doc.setTextColor(238, 222, 228);
   doc.setFont("helvetica", "normal");
-  doc.setFontSize(10);
+  doc.setFontSize(9.5);
   const dateLabel = new Date(app.created_at).toLocaleString("en-IN", {
     dateStyle: "medium",
     timeStyle: "short",
   });
-  doc.text(
+  const metaLines = doc.splitTextToSize(
     `Application ID: ${app.id}   ·   Submitted: ${dateLabel}`,
-    margin,
-    94
+    headerTextMaxW
   );
+  doc.text(metaLines.slice(0, 2), margin, metaY);
 
-  let y = 148;
+  // Crisp Portrait Photo — Aligned in Top-Right Corner
+  if (hasPhoto && app.photo_data) {
+    const croppedJpeg = await preparePortraitPhoto(
+      app.photo_data,
+      photoW,
+      photoH
+    );
+    if (croppedJpeg) {
+      // Subtle white framed mat for sharp separation over the burgundy header
+      doc.setFillColor(255, 255, 255);
+      doc.roundedRect(photoX - 3, photoY - 3, photoW + 6, photoH + 6, 6, 6, "F");
+      doc.addImage(croppedJpeg, "JPEG", photoX, photoY, photoW, photoH);
+    }
+  }
+
+  let y = headerHeight + 34;
 
   const ensureSpace = (needed: number) => {
     if (y + needed > pageHeight - 54) {
@@ -85,7 +173,10 @@ export function downloadInternshipPDF(app: InternshipApplication) {
   };
 
   const addFullRow = (label: string, value: string, highlight = false) => {
-    const lines = doc.splitTextToSize(value || "—", contentWidth - (highlight ? 24 : 0));
+    const lines = doc.splitTextToSize(
+      value || "—",
+      contentWidth - (highlight ? 24 : 0)
+    );
     const boxHeight = Math.max(38, lines.length * 15 + 28);
     ensureSpace(boxHeight + 12);
 
@@ -116,7 +207,12 @@ export function downloadInternshipPDF(app: InternshipApplication) {
   };
 
   addSectionTitle("Applicant Details");
-  addPairRow("FULL NAME", app.name, "AGE / GENDER", `${app.age}  ·  ${app.gender}`);
+  addPairRow(
+    "FULL NAME",
+    app.name,
+    "AGE / GENDER",
+    `${app.age}  ·  ${app.gender}`
+  );
   addPairRow("CONTACT", app.contact, "COLLEGE", app.college);
   addFullRow("DEGREE", app.degree);
 

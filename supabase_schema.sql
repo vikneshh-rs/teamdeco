@@ -88,10 +88,18 @@ create table if not exists public.internship_applications (
   resume_name text not null,
   resume_type text not null,
   resume_data text not null,
+  photo_name text,
+  photo_type text,
+  photo_data text,
   linkedin text,
   github text,
   favorite_character text not null,
   created_at timestamptz not null default timezone('utc'::text, now())
 );
+
+-- Ensure photo columns exist if the table was already created
+alter table public.internship_applications add column if not exists photo_name text;
+alter table public.internship_applications add column if not exists photo_type text;
+alter table public.internship_applications add column if not exists photo_data text;
 
 alter table public.internship_applications disable row level security;

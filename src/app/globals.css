@@ -5331,6 +5331,50 @@ button.lg-split-btn {
   color: var(--lg-muted);
 }
 
+.int-photo-upload-box {
+  padding: 12px 14px;
+}
+
+.int-photo-preview {
+  width: 48px;
+  height: 58px;
+  border-radius: 10px;
+  object-fit: cover;
+  object-position: center top;
+  flex-shrink: 0;
+  border: 2px solid #fff;
+  box-shadow: 0 6px 16px rgba(27, 10, 18, 0.14);
+}
+
+.int-photo-placeholder {
+  width: 44px;
+  height: 52px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: var(--lg-accent);
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(184, 74, 98, 0.2);
+}
+
+.int-success-photo-wrap {
+  padding: 4px;
+  border-radius: 16px;
+  background: #fff;
+  border: 1px solid rgba(20, 18, 21, 0.08);
+  box-shadow: 0 12px 30px rgba(27, 10, 18, 0.12);
+}
+
+.int-success-photo {
+  width: 82px;
+  height: 98px;
+  border-radius: 12px;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
 .int-error {
   padding: 11px 14px;
   border-radius: 12px;
