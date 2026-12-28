@@ -1,6 +1,12 @@
+import type { Metadata } from "next";
 import { Search, ArrowUpRight, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
+
+export const metadata: Metadata = {
+  title: "Client Portal",
+  robots: { index: false, follow: false },
+};
 
 export default function ClientLookup() {
   return <main className="portal-bg">

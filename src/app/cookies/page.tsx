@@ -5,9 +5,10 @@ import { ArrowLeft, Cookie } from "lucide-react";
 import { SiteFooter } from "@/components/SiteFooter";
 
 export const metadata: Metadata = {
-  title: "Cookie Policy · Design and Code",
+  title: "Cookie Policy",
   description:
     "Details on the minimal cookies and browser storage used by Design and Code (DeCo).",
+  alternates: { canonical: "/cookies" },
 };
 
 export default function CookiesPage() {

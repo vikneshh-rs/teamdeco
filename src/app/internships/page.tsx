@@ -8,7 +8,15 @@ import { SiteFooter } from "@/components/SiteFooter";
 export const metadata: Metadata = {
   title: "Internships — DeCo × AIC-PECF",
   description:
-    "Join DeCo as an Intern — incubated at Atal Incubation Center – Pondicherry Engineering College Foundation (AIC-PECF).",
+    "Join DeCo as an Intern — incubated at Atal Incubation Center – Pondicherry Engineering College Foundation (AIC-PECF). Apply across App Dev, Web Dev, ML, Applied AI, IoT and Embedded.",
+  alternates: { canonical: "/internships" },
+  openGraph: {
+    title: "Internships — DeCo × AIC-PECF",
+    description:
+      "Start your journey with DeCo, incubated at AIC-PECF Pondicherry. Apply for hands-on internships across App Dev, Web Dev, ML, Applied AI, IoT and Embedded.",
+    url: "https://teamdeco.in/internships",
+    images: [{ url: "/hero-sculpture.jpg", alt: "DeCo × AIC-PECF Internships" }],
+  },
 };
 
 const HIGHLIGHTS = [

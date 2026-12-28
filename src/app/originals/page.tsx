@@ -31,6 +31,14 @@ export const metadata: Metadata = {
   title: "DeCo Originals — Learn. Experiment. Build. Create.",
   description:
     "DeCo's Learning, Research & Innovation Wing covering Design, Product Development, Machine Learning, Applied AI and Agentic AI.",
+  alternates: { canonical: "/originals" },
+  openGraph: {
+    title: "DeCo Originals — Learn. Experiment. Build. Create.",
+    description:
+      "Practical learning, guided experimentation and project-based innovation across Design, ML, Applied AI and Agentic AI.",
+    url: "https://teamdeco.in/originals",
+    images: [{ url: "/deco-originals-teaching.jpg", alt: "DeCo Originals Workshop" }],
+  },
 };
 
 const BELIEFS = [

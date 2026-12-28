@@ -5,9 +5,10 @@ import { ArrowLeft, ShieldCheck } from "lucide-react";
 import { SiteFooter } from "@/components/SiteFooter";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy · Design and Code",
+  title: "Privacy Policy",
   description:
     "How Design and Code (DeCo) collects, uses, stores, and protects your information across our website, consultation forms, DeCo Originals, and internship applications.",
+  alternates: { canonical: "/privacy" },
 };
 
 export default function PrivacyPage() {

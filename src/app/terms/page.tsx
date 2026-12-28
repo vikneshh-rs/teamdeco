@@ -5,9 +5,10 @@ import { ArrowLeft, FileText } from "lucide-react";
 import { SiteFooter } from "@/components/SiteFooter";
 
 export const metadata: Metadata = {
-  title: "Terms of Use · Design and Code",
+  title: "Terms of Use",
   description:
     "Terms and conditions for accessing Design and Code (DeCo), DeCo Originals, and submitting internship or project inquiries.",
+  alternates: { canonical: "/terms" },
 };
 
 export default function TermsPage() {

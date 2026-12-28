@@ -21,8 +21,57 @@ import { DeCoOriginals } from "@/components/DeCoOriginals";
 import { SiteFooter } from "@/components/SiteFooter";
 
 export default function Home() {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://teamdeco.in/#organization",
+        name: "Design and Code",
+        alternateName: ["DeCo", "Team DeCo"],
+        url: "https://teamdeco.in",
+        logo: "https://teamdeco.in/logo.png",
+        email: "hello@teamdeco.in",
+        telephone: "+91-70105-31590",
+        description:
+          "Technology, design and digital innovation studio incubated at AIC-PECF, Pondicherry — building custom software, UI/UX & branding, apps, ecommerce/CRM/ERP, landing pages, and AI automations.",
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Puducherry",
+          addressRegion: "Puducherry",
+          addressCountry: "IN",
+        },
+        sameAs: ["https://cloutation.com"],
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: "DeCo Services",
+          itemListElement: [
+            { "@type": "Offer", itemOffered: { "@type": "Service", name: "Custom Software Development" } },
+            { "@type": "Offer", itemOffered: { "@type": "Service", name: "UI UX & Branding" } },
+            { "@type": "Offer", itemOffered: { "@type": "Service", name: "App Development" } },
+            { "@type": "Offer", itemOffered: { "@type": "Service", name: "Ecommerce, CRM, ERP Solutions" } },
+            { "@type": "Offer", itemOffered: { "@type": "Service", name: "Landing Pages" } },
+            { "@type": "Offer", itemOffered: { "@type": "Service", name: "AI Automations & Agents" } },
+          ],
+        },
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://teamdeco.in/#website",
+        url: "https://teamdeco.in",
+        name: "Design and Code",
+        publisher: { "@id": "https://teamdeco.in/#organization" },
+        inLanguage: "en-IN",
+      },
+    ],
+  };
+
   return (
     <main className="lg-page">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       {/* Sticky Apple Liquid Glass Navigation */}
       <header className="lg-nav-wrap">
         <nav className="lg-nav" aria-label="Primary navigation">
