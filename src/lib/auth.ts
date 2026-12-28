@@ -3,6 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import crypto from "crypto";
 
 const SESSION_COOKIE_NAME = "deco_portal_session";
+const PENDING_2FA_COOKIE_NAME = "deco_portal_2fa_pending";
 
 // Lightweight sliding-window brute-force guard (per IP, in-memory)
 const FAILED_LOGINS = new Map<string, { count: number; resetAt: number }>();
@@ -115,6 +116,63 @@ export function verifyToken(token: string): boolean {
   return false;
 }
 
+export async function setPending2FACookie(identifier: string) {
+  const cookieStore = await cookies();
+  const payload = JSON.stringify({
+    user: identifier,
+    purpose: "2fa_pending",
+    exp: Date.now() + 1000 * 60 * 5, // 5 minutes
+  });
+  const token = generateToken(payload);
+
+  cookieStore.set(PENDING_2FA_COOKIE_NAME, token, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    path: "/",
+    maxAge: 60 * 5,
+  });
+}
+
+export async function getPending2FAUser(): Promise<string | null> {
+  try {
+    const secret = getSessionSecret();
+    if (!secret) return null;
+    const cookieStore = await cookies();
+    const token = cookieStore.get(PENDING_2FA_COOKIE_NAME)?.value;
+    if (!token) return null;
+    const [payloadB64, signature] = token.split(".");
+    if (!payloadB64 || !signature) return null;
+    const payload = Buffer.from(payloadB64, "base64url").toString("utf-8");
+    const expected = crypto
+      .createHmac("sha256", secret)
+      .update(payload)
+      .digest("hex");
+    if (
+      Buffer.from(signature).length === Buffer.from(expected).length &&
+      crypto.timingSafeEqual(Buffer.from(signature), Buffer.from(expected))
+    ) {
+      const data = JSON.parse(payload);
+      if (
+        data.purpose === "2fa_pending" &&
+        data.user &&
+        data.exp &&
+        Date.now() < data.exp
+      ) {
+        return String(data.user);
+      }
+    }
+  } catch {
+    return null;
+  }
+  return null;
+}
+
+export async function clearPending2FACookie() {
+  const cookieStore = await cookies();
+  cookieStore.delete(PENDING_2FA_COOKIE_NAME);
+}
+
 export async function verifyAdminSession(): Promise<boolean> {
   const cookieStore = await cookies();
   const sessionToken = cookieStore.get(SESSION_COOKIE_NAME)?.value;
@@ -123,7 +181,13 @@ export async function verifyAdminSession(): Promise<boolean> {
     return true;
   }
 
-  // Supabase Auth session (never trust user_metadata for authorization)
+  // If Google Authenticator 2FA is enabled, require our signed post-2FA session cookie
+  // (prevents bypassing 2FA via raw Supabase session cookie alone)
+  if (process.env.ADMIN_TOTP_SECRET && process.env.ADMIN_TOTP_SECRET.replace(/\s+/g, "").length >= 16) {
+    return false;
+  }
+
+  // Supabase Auth session (only when TOTP 2FA isn't layered on top)
   try {
     const supabase = await createClient();
     if (supabase) {
@@ -161,6 +225,7 @@ export async function setAdminSession(identifier: string) {
 export async function clearAdminSession() {
   const cookieStore = await cookies();
   cookieStore.delete(SESSION_COOKIE_NAME);
+  cookieStore.delete(PENDING_2FA_COOKIE_NAME);
 
   try {
     const supabase = await createClient();

@@ -4,6 +4,7 @@ import Image from "next/image";
 import { redirect } from "next/navigation";
 import { AlertCircle, ArrowUpRight, LockKeyhole, ShieldCheck } from "lucide-react";
 import { isAuthConfigured, verifyAdminSession } from "@/lib/auth";
+import { isTotpConfigured } from "@/lib/totp";
 import { loginPortalAction } from "./actions";
 
 export const metadata: Metadata = {
@@ -22,6 +23,7 @@ export default async function PortalLoginPage({
   }
 
   const configured = isAuthConfigured();
+  const totpActive = isTotpConfigured();
   const { error } = await searchParams;
 
   return (
@@ -113,7 +115,11 @@ export default async function PortalLoginPage({
 
         <div className="mp-login-foot">
           <ShieldCheck size={13} />
-          <span>HTTP-only signed session · Rate-limited sign-in</span>
+          <span>
+            {totpActive
+              ? "Protected by Google Authenticator 2FA · Rate-limited"
+              : "HTTP-only signed session · Rate-limited sign-in"}
+          </span>
         </div>
 
         <Link href="/" className="mp-back-link">
