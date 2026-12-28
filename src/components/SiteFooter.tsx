@@ -118,6 +118,11 @@ export function SiteFooter() {
         {/* Bottom Legal Bar */}
         <div className="sf-bottom">
           <span>© {year} Design and Code. All rights reserved.</span>
+          <div className="sf-legal-links">
+            <Link href="/privacy">Privacy Policy</Link>
+            <Link href="/terms">Terms</Link>
+            <Link href="/cookies">Cookies</Link>
+          </div>
           <div className="sf-bottom-meta">
             <span>DeCo × AIC-PECF</span>
             <span aria-hidden="true">·</span>
