@@ -7,7 +7,7 @@ import { listInquiries } from "@/lib/inquiries-store";
 import { PortalDashboardClient } from "@/components/PortalDashboardClient";
 
 export const metadata: Metadata = {
-  title: "CXO Dashboard · Design and Code",
+  title: "CXO Dashboard",
   robots: { index: false, follow: false },
 };
 
