@@ -5,10 +5,36 @@ import crypto from "crypto";
 const SESSION_COOKIE_NAME = "deco_portal_session";
 const PENDING_2FA_COOKIE_NAME = "deco_portal_2fa_pending";
 
-// Lightweight sliding-window brute-force guard (per IP, in-memory)
+// Lightweight sliding-window brute-force guard (per IP + global, in-memory)
 const FAILED_LOGINS = new Map<string, { count: number; resetAt: number }>();
 const MAX_ATTEMPTS = 5;
+const MAX_GLOBAL_ATTEMPTS = 25;
 const LOCKOUT_MS = 15 * 60 * 1000;
+
+export function checkGlobalRateLimit(): { allowed: boolean; retryMin: number } {
+  const entry = FAILED_LOGINS.get("__global__");
+  if (!entry) return { allowed: true, retryMin: 0 };
+  if (Date.now() > entry.resetAt) {
+    FAILED_LOGINS.delete("__global__");
+    return { allowed: true, retryMin: 0 };
+  }
+  if (entry.count >= MAX_GLOBAL_ATTEMPTS) {
+    return {
+      allowed: false,
+      retryMin: Math.max(1, Math.ceil((entry.resetAt - Date.now()) / 60000)),
+    };
+  }
+  return { allowed: true, retryMin: 0 };
+}
+
+export function recordGlobalFailure() {
+  const entry = FAILED_LOGINS.get("__global__");
+  if (!entry || Date.now() > entry.resetAt) {
+    FAILED_LOGINS.set("__global__", { count: 1, resetAt: Date.now() + LOCKOUT_MS });
+  } else {
+    entry.count += 1;
+  }
+}
 
 export function checkLoginRateLimit(key: string): { allowed: boolean; retryMin: number } {
   const entry = FAILED_LOGINS.get(key);
@@ -45,6 +71,11 @@ function getSessionSecret(): string | null {
   return secret;
 }
 
+export function isCxoAuthConfigured(): boolean {
+  const totp = process.env.ADMIN_TOTP_SECRET?.replace(/\s+/g, "") || "";
+  return totp.length >= 16 && Boolean(getSessionSecret());
+}
+
 export function isAuthConfigured(): boolean {
   const hasEnvAdmin = Boolean(
     process.env.ADMIN_USER_ID &&
@@ -55,7 +86,7 @@ export function isAuthConfigured(): boolean {
     process.env.NEXT_PUBLIC_SUPABASE_URL &&
       process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
   );
-  return hasEnvAdmin || hasSupabase;
+  return isCxoAuthConfigured() || hasEnvAdmin || hasSupabase;
 }
 
 export function verifyEnvAdminCredentials(userId: string, password: string): boolean {
@@ -179,27 +210,6 @@ export async function verifyAdminSession(): Promise<boolean> {
 
   if (sessionToken && verifyToken(sessionToken)) {
     return true;
-  }
-
-  // If Google Authenticator 2FA is enabled, require our signed post-2FA session cookie
-  // (prevents bypassing 2FA via raw Supabase session cookie alone)
-  if (process.env.ADMIN_TOTP_SECRET && process.env.ADMIN_TOTP_SECRET.replace(/\s+/g, "").length >= 16) {
-    return false;
-  }
-
-  // Supabase Auth session (only when TOTP 2FA isn't layered on top)
-  try {
-    const supabase = await createClient();
-    if (supabase) {
-      const {
-        data: { user },
-      } = await supabase.auth.getUser();
-      if (user) {
-        return true;
-      }
-    }
-  } catch {
-    // Ignore error
   }
 
   return false;

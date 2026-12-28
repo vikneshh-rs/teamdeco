@@ -37,6 +37,7 @@ function isSafePath(p: string): boolean {
   return (
     p.startsWith("/") &&
     p.length <= 120 &&
+    !p.startsWith("/cxo") &&
     !p.startsWith("/portal") &&
     !p.startsWith("/manage") &&
     !p.startsWith("/api")

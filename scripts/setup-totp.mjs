@@ -66,10 +66,8 @@ const html = `<!doctype html>
     <p>1. Open <strong>Google Authenticator</strong> → tap <strong>+</strong> → <strong>Scan a QR code</strong>.<br/>2. Scan the code below, or enter the manual secret key.</p>
     <div class="qr">${qrSvg}</div>
     <p style="margin-bottom:8px;"><strong>Manual key:</strong> <code>${totpSecret}</code></p>
-    <p style="margin-bottom:8px;"><strong>Add these Environment Variables in Vercel (and/or <code>.env.local</code>):</strong></p>
-    <div class="box">ADMIN_USER_ID=${account}
-ADMIN_PASSWORD=CHANGE-THIS-TO-A-STRONG-PASSWORD
-SESSION_SECRET=${sessionSecret}
+    <p style="margin-bottom:8px;"><strong>Add these 2 Environment Variables in Vercel (and/or <code>.env.local</code>) for <code>/cxo</code>:</strong></p>
+    <div class="box">SESSION_SECRET=${sessionSecret}
 ADMIN_TOTP_SECRET=${totpSecret}</div>
     <p class="warn">Important: After scanning and pasting these into Vercel, delete <code>.data/google-authenticator-setup.html</code>. Never commit secrets to Git.</p>
   </div>

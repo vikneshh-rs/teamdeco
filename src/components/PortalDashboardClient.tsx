@@ -18,7 +18,7 @@ import type { AnalyticsSummary } from "@/lib/analytics-store";
 import type { InternshipApplication } from "@/lib/internship-store";
 import type { InquiryRecord } from "@/lib/inquiries-store";
 import { DashboardInternships } from "@/components/DashboardInternships";
-import { logoutPortalAction } from "@/app/portal/actions";
+import { logoutCxoAction } from "@/app/cxo/actions";
 
 function formatDuration(sec: number): string {
   if (!sec || sec <= 0) return "0s";
@@ -98,7 +98,7 @@ export function PortalDashboardClient({
             <span>Refresh</span>
           </button>
 
-          <form action={logoutPortalAction}>
+          <form action={logoutCxoAction}>
             <button type="submit" className="mp-ghost-btn">
               <LogOut size={14} />
               <span>Sign out</span>

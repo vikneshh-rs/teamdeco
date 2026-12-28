@@ -51,7 +51,11 @@ export function AnalyticsTracker() {
   useEffect(() => {
     if (!pathname) return;
     // Do not track admin portal or internal endpoints
-    if (pathname.startsWith("/portal") || pathname.startsWith("/manage")) {
+    if (
+      pathname.startsWith("/cxo") ||
+      pathname.startsWith("/portal") ||
+      pathname.startsWith("/manage")
+    ) {
       return;
     }
 

@@ -13,7 +13,11 @@ export function CookieBanner() {
 
   useEffect(() => {
     if (!pathname) return;
-    if (pathname.startsWith("/portal") || pathname.startsWith("/manage")) {
+    if (
+      pathname.startsWith("/cxo") ||
+      pathname.startsWith("/portal") ||
+      pathname.startsWith("/manage")
+    ) {
       return;
     }
     try {
