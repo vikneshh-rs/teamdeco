@@ -80,9 +80,14 @@ export function PortalDashboardClient({
             <Activity size={13} /> LIVE PORTAL
           </span>
           <h1>Management Console</h1>
-          <span className="mp-storage-pill">
+          <span
+            className="mp-storage-pill"
+            title={analytics.storageDetail || undefined}
+          >
             {analytics.storageMode === "supabase"
               ? "Supabase Postgres"
+              : analytics.storageDetail
+              ? `Local Preview · ${analytics.storageDetail}`
               : "Local Preview Store"}
           </span>
         </div>

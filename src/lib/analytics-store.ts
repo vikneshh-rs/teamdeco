@@ -46,6 +46,7 @@ export interface AnalyticsSummary {
     createdAt: string;
   }[];
   storageMode: "supabase" | "local";
+  storageDetail?: string;
 }
 
 interface LocalAnalyticsDb {
@@ -203,9 +204,16 @@ export async function getAnalyticsSummary(days = 14): Promise<AnalyticsSummary> 
   let pageViews: PageViewEvent[] = [];
   let sectionDurations: SectionDurationEvent[] = [];
   let storageMode: "supabase" | "local" = "local";
+  let storageDetail: string | undefined;
 
   const cutoffMs = days > 0 ? Date.now() - days * 24 * 60 * 60 * 1000 : 0;
   const cutoffIso = cutoffMs > 0 ? new Date(cutoffMs).toISOString() : null;
+
+  if (!process.env.NEXT_PUBLIC_SUPABASE_URL) {
+    storageDetail = "Missing NEXT_PUBLIC_SUPABASE_URL in Vercel env";
+  } else if (!process.env.SUPABASE_SERVICE_ROLE_KEY) {
+    storageDetail = "Missing SUPABASE_SERVICE_ROLE_KEY in Vercel env";
+  }
 
   if (isSupabaseReadConfigured()) {
     try {
@@ -231,10 +239,17 @@ export async function getAnalyticsSummary(days = 14): Promise<AnalyticsSummary> 
           pageViews = pvRes.data as PageViewEvent[];
           sectionDurations = secRes.data as SectionDurationEvent[];
           storageMode = "supabase";
+          storageDetail = undefined;
+        } else {
+          const errMsg = pvRes.error?.message || secRes.error?.message || "Unknown query error";
+          console.warn("Supabase analytics read error:", errMsg);
+          storageDetail = errMsg;
         }
       }
-    } catch {
-      // Fallback to local JSON store
+    } catch (err) {
+      const errMsg = err instanceof Error ? err.message : "Supabase connection failed";
+      console.warn("Supabase analytics fallback to local:", errMsg);
+      storageDetail = errMsg;
     }
   }
 
@@ -389,5 +404,6 @@ export async function getAnalyticsSummary(days = 14): Promise<AnalyticsSummary> 
     sourceBreakdown,
     recentVisits,
     storageMode,
+    storageDetail,
   };
 }
