@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
-import { createClient } from "@/lib/supabase/server";
+import { randomBytes } from "crypto";
+import { saveInquiry } from "@/lib/inquiries-store";
 
 export async function POST(req: Request) {
   try {
@@ -24,25 +25,14 @@ export async function POST(req: Request) {
       );
     }
 
-    let saved = false;
-    try {
-      const supabase = await createClient();
-      if (supabase) {
-        const { error } = await supabase.from("inquiries").insert({
-          name,
-          business,
-          whatsapp,
-          idea,
-        });
-        if (!error) {
-          saved = true;
-        } else {
-          console.warn("Supabase inquiries insert warning:", error.message);
-        }
-      }
-    } catch (err) {
-      console.warn("Supabase inquiry storage unavailable:", err);
-    }
+    const saved = await saveInquiry({
+      id: `INQ-${randomBytes(3).toString("hex").toUpperCase()}`,
+      name,
+      business,
+      whatsapp,
+      idea,
+      created_at: new Date().toISOString(),
+    });
 
     return NextResponse.json({
       ok: true,

@@ -102,4 +102,80 @@ alter table public.internship_applications add column if not exists photo_name t
 alter table public.internship_applications add column if not exists photo_type text;
 alter table public.internship_applications add column if not exists photo_data text;
 
-alter table public.internship_applications disable row level security;
+-- Harden RLS on inquiries & internship_applications (anon INSERT only, authenticated admin SELECT)
+alter table public.inquiries enable row level security;
+drop policy if exists "Allow public inquiry inserts" on public.inquiries;
+create policy "Allow public inquiry inserts"
+  on public.inquiries for insert
+  to anon, authenticated
+  with check (true);
+drop policy if exists "Allow admin read inquiries" on public.inquiries;
+create policy "Allow admin read inquiries"
+  on public.inquiries for select
+  to authenticated
+  using (true);
+
+alter table public.internship_applications enable row level security;
+drop policy if exists "Allow public internship inserts" on public.internship_applications;
+create policy "Allow public internship inserts"
+  on public.internship_applications for insert
+  to anon, authenticated
+  with check (true);
+drop policy if exists "Allow admin read internships" on public.internship_applications;
+create policy "Allow admin read internships"
+  on public.internship_applications for select
+  to authenticated
+  using (true);
+
+-- 10. Privacy-First Web Analytics Tables (Visitors, Pages & Section Time Spent)
+create table if not exists public.analytics_page_views (
+  id uuid primary key default gen_random_uuid(),
+  visitor_id text not null,
+  session_id text not null,
+  page_path text not null,
+  referrer text not null default 'Direct',
+  device text not null check (device in ('Desktop', 'Mobile', 'Tablet')),
+  duration_seconds integer not null default 0 check (duration_seconds >= 0 and duration_seconds <= 3600),
+  created_at timestamptz not null default timezone('utc'::text, now())
+);
+
+create index if not exists idx_apv_created_at on public.analytics_page_views (created_at desc);
+create index if not exists idx_apv_visitor_id on public.analytics_page_views (visitor_id);
+create index if not exists idx_apv_page_path on public.analytics_page_views (page_path);
+
+alter table public.analytics_page_views enable row level security;
+drop policy if exists "Allow public analytics pageview inserts" on public.analytics_page_views;
+create policy "Allow public analytics pageview inserts"
+  on public.analytics_page_views for insert
+  to anon, authenticated
+  with check (true);
+drop policy if exists "Allow admin read analytics pageviews" on public.analytics_page_views;
+create policy "Allow admin read analytics pageviews"
+  on public.analytics_page_views for select
+  to authenticated
+  using (true);
+
+create table if not exists public.analytics_section_durations (
+  id uuid primary key default gen_random_uuid(),
+  visitor_id text not null,
+  session_id text not null,
+  page_path text not null,
+  section_id text not null,
+  duration_seconds integer not null default 0 check (duration_seconds >= 0 and duration_seconds <= 1800),
+  created_at timestamptz not null default timezone('utc'::text, now())
+);
+
+create index if not exists idx_asd_created_at on public.analytics_section_durations (created_at desc);
+create index if not exists idx_asd_section_id on public.analytics_section_durations (section_id);
+
+alter table public.analytics_section_durations enable row level security;
+drop policy if exists "Allow public analytics section inserts" on public.analytics_section_durations;
+create policy "Allow public analytics section inserts"
+  on public.analytics_section_durations for insert
+  to anon, authenticated
+  with check (true);
+drop policy if exists "Allow admin read analytics sections" on public.analytics_section_durations;
+create policy "Allow admin read analytics sections"
+  on public.analytics_section_durations for select
+  to authenticated
+  using (true);

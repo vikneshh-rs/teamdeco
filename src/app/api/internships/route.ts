@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { randomBytes } from "crypto";
+import { verifyAdminSession } from "@/lib/auth";
 import {
+  listInternshipApplications,
   saveInternshipApplication,
   type InternshipApplication,
 } from "@/lib/internship-store";
@@ -18,10 +20,12 @@ const MAX_RESUME_DATA_LENGTH = 6_000_000; // ~4.2 MB binary in base64
 const MAX_PHOTO_DATA_LENGTH = 3_200_000; // ~2.2 MB binary in base64
 
 export async function GET() {
-  return NextResponse.json(
-    { error: "Admin dashboard is currently disabled." },
-    { status: 403 }
-  );
+  const isAuthenticated = await verifyAdminSession();
+  if (!isAuthenticated) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+  const applications = await listInternshipApplications();
+  return NextResponse.json({ applications });
 }
 
 export async function POST(req: Request) {
