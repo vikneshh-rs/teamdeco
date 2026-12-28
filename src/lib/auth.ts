@@ -4,22 +4,29 @@ import crypto from "crypto";
 
 const SESSION_COOKIE_NAME = "deco_admin_session";
 
-function getSessionSecret(): string {
-  return process.env.SESSION_SECRET || "deco-portal-default-secret-key-32-chars-long";
+function getSessionSecret(): string | null {
+  const secret = process.env.SESSION_SECRET;
+  if (!secret || secret.length < 32) return null;
+  return secret;
 }
 
 export function generateToken(payload: string): string {
   const secret = getSessionSecret();
+  if (!secret) {
+    throw new Error("SESSION_SECRET must be set (at least 32 characters).");
+  }
   const signature = crypto.createHmac("sha256", secret).update(payload).digest("hex");
   return `${Buffer.from(payload).toString("base64url")}.${signature}`;
 }
 
 export function verifyToken(token: string): boolean {
   try {
+    const secret = getSessionSecret();
+    if (!secret) return false;
     const [payloadB64, signature] = token.split(".");
     if (!payloadB64 || !signature) return false;
     const payload = Buffer.from(payloadB64, "base64url").toString("utf-8");
-    const expected = crypto.createHmac("sha256", getSessionSecret()).update(payload).digest("hex");
+    const expected = crypto.createHmac("sha256", secret).update(payload).digest("hex");
     if (crypto.timingSafeEqual(Buffer.from(signature), Buffer.from(expected))) {
       const data = JSON.parse(payload);
       if (data.exp && Date.now() < data.exp) {

@@ -76,9 +76,6 @@ export function SiteFooter() {
                   cloutation.com <ArrowUpRight size={12} />
                 </a>
               </li>
-              <li>
-                <Link href="/manage">Team Access</Link>
-              </li>
             </ul>
           </div>
 
