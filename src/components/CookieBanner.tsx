@@ -15,6 +15,8 @@ export function CookieBanner() {
     if (!pathname) return;
     if (
       pathname.startsWith("/cxo") ||
+      pathname === "/intern" ||
+      pathname.startsWith("/intern/") ||
       pathname.startsWith("/portal") ||
       pathname.startsWith("/manage")
     ) {

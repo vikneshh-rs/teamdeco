@@ -4,6 +4,12 @@ import { verifyAdminSession } from "@/lib/auth";
 import { getAnalyticsSummary } from "@/lib/analytics-store";
 import { listInternshipApplications } from "@/lib/internship-store";
 import { listInquiries } from "@/lib/inquiries-store";
+import {
+  listInternAnnouncements,
+  listInternAttendance,
+  listInternProfiles,
+  listInternTasks,
+} from "@/lib/intern-store";
 import { PortalDashboardClient } from "@/components/PortalDashboardClient";
 
 export const metadata: Metadata = {
@@ -19,10 +25,22 @@ export default async function CxoDashboardPage() {
     redirect("/cxo");
   }
 
-  const [initialAnalytics, internships, inquiries] = await Promise.all([
+  const [
+    initialAnalytics,
+    internships,
+    inquiries,
+    internProfiles,
+    internAttendance,
+    internTasks,
+    internAnnouncements,
+  ] = await Promise.all([
     getAnalyticsSummary(14),
     listInternshipApplications(),
     listInquiries(),
+    listInternProfiles(),
+    listInternAttendance(),
+    listInternTasks(),
+    listInternAnnouncements(),
   ]);
 
   return (
@@ -31,6 +49,10 @@ export default async function CxoDashboardPage() {
         initialAnalytics={initialAnalytics}
         internships={internships}
         inquiries={inquiries}
+        internProfiles={internProfiles}
+        internAttendance={internAttendance}
+        internTasks={internTasks}
+        internAnnouncements={internAnnouncements}
       />
     </main>
   );

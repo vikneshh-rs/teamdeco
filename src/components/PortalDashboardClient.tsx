@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import {
   Activity,
   BarChart3,
+  Briefcase,
   Clock,
   GraduationCap,
   Inbox,
@@ -17,7 +18,14 @@ import {
 import type { AnalyticsSummary } from "@/lib/analytics-store";
 import type { InternshipApplication } from "@/lib/internship-store";
 import type { InquiryRecord } from "@/lib/inquiries-store";
+import type {
+  InternAnnouncement,
+  InternAttendanceRecord,
+  InternProfile,
+  InternTask,
+} from "@/lib/intern-store";
 import { DashboardInternships } from "@/components/DashboardInternships";
+import { MentorInternPanel } from "@/components/MentorInternPanel";
 import { logoutCxoAction } from "@/app/cxo/actions";
 
 function formatDuration(sec: number): string {
@@ -38,14 +46,22 @@ export function PortalDashboardClient({
   initialAnalytics,
   internships,
   inquiries,
+  internProfiles = [],
+  internAttendance = [],
+  internTasks = [],
+  internAnnouncements = [],
 }: {
   initialAnalytics: AnalyticsSummary;
   internships: InternshipApplication[];
   inquiries: InquiryRecord[];
+  internProfiles?: InternProfile[];
+  internAttendance?: InternAttendanceRecord[];
+  internTasks?: InternTask[];
+  internAnnouncements?: InternAnnouncement[];
 }) {
-  const [tab, setTab] = useState<"analytics" | "internships" | "inquiries">(
-    "analytics"
-  );
+  const [tab, setTab] = useState<
+    "analytics" | "internships" | "intern-portal" | "inquiries"
+  >("analytics");
   const [analytics, setAnalytics] = useState<AnalyticsSummary>(initialAnalytics);
   const [days, setDays] = useState<number>(initialAnalytics.timeframeDays);
   const [loading, setLoading] = useState(false);
@@ -129,6 +145,14 @@ export function PortalDashboardClient({
         >
           <GraduationCap size={15} />
           <span>Interns Applied ({internships.length})</span>
+        </button>
+        <button
+          type="button"
+          className={tab === "intern-portal" ? "is-active" : ""}
+          onClick={() => setTab("intern-portal")}
+        >
+          <Briefcase size={15} />
+          <span>Intern Portal ({internProfiles.length})</span>
         </button>
         <button
           type="button"
@@ -401,6 +425,17 @@ export function PortalDashboardClient({
         <div className="mp-content mp-light-embed">
           <DashboardInternships applications={internships} />
         </div>
+      )}
+
+      {/* INTERN PORTAL (MENTOR MANAGER) TAB */}
+      {tab === "intern-portal" && (
+        <MentorInternPanel
+          applicants={internships}
+          initialProfiles={internProfiles}
+          initialAttendance={internAttendance}
+          initialTasks={internTasks}
+          initialAnnouncements={internAnnouncements}
+        />
       )}
 
       {/* INQUIRIES TAB */}

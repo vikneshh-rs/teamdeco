@@ -53,6 +53,8 @@ export function AnalyticsTracker() {
     // Do not track admin portal or internal endpoints
     if (
       pathname.startsWith("/cxo") ||
+      pathname === "/intern" ||
+      pathname.startsWith("/intern/") ||
       pathname.startsWith("/portal") ||
       pathname.startsWith("/manage")
     ) {
