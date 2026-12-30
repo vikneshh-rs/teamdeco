@@ -133,7 +133,8 @@ export function MentorInternPanel({
     if (res.ok && res.intern) {
       setProfiles((prev) => [res.intern!, ...prev.filter((p) => p.intern_id !== res.intern!.intern_id)]);
       selectIntern(res.intern);
-      notify(`${app.name} enrolled! Login: ${app.id} / "${app.name}"`);
+      const firstPw = app.name.trim().split(/\s+/)[0].toLowerCase();
+      notify(`${app.name} enrolled! Login: ${app.id} / password: "${firstPw}"`);
     }
   };
 
@@ -270,7 +271,7 @@ export function MentorInternPanel({
           </h3>
           <p className="mp-muted-sm">
             Interns sign in using their <strong>Intern ID</strong> and their{" "}
-            <strong>Full Name</strong> as password.
+            <strong>first name in lowercase</strong> as password.
           </p>
         </div>
         <button type="button" className="mp-ghost-btn" onClick={copyPortalUrl}>
@@ -337,7 +338,7 @@ export function MentorInternPanel({
               />
               <input
                 type="text"
-                placeholder="Full Name (also password)"
+                placeholder="Full Name (password = first name lowercase)"
                 value={newName}
                 onChange={(e) => setNewName(e.target.value)}
                 required

@@ -7,7 +7,7 @@ import {
   checkInternLoginRateLimit,
   clearInternFailedLogins,
   clearInternSession,
-  constantTimeNameMatch,
+  constantTimeFirstNameMatch,
   getInternSession,
   isInternAuthReady,
   normalizeInternId,
@@ -58,17 +58,17 @@ export async function loginInternAction(input: {
   if (!internId || !name) {
     return {
       ok: false,
-      error: "Please enter both your Intern ID and your full name.",
+      error: "Please enter your Intern ID and password (first name in lowercase).",
     };
   }
 
   const profile = await getInternProfile(internId);
-  if (!profile || !constantTimeNameMatch(name, profile.name)) {
+  if (!profile || !constantTimeFirstNameMatch(name, profile.name)) {
     recordInternFailedLogin(`intern:${ip}`);
     return {
       ok: false,
       error:
-        "Invalid Intern ID or name. Make sure your mentor has enrolled you in the Intern Portal.",
+        "Invalid Intern ID or password. Use your first name in all lowercase letters.",
     };
   }
 

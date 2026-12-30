@@ -87,8 +87,9 @@ export function InternLoginForm() {
           Sign in to <span>workspace</span>
         </h1>
         <p className="mp-sub">
-          Use your assigned <strong>Intern ID</strong> and your full{" "}
-          <strong>name</strong> as password to log attendance and daily briefs.
+          Use your assigned <strong>Intern ID</strong> and your{" "}
+          <strong>first name in lowercase</strong> as password to log attendance
+          and daily briefs.
         </p>
 
         {error && (
@@ -119,14 +120,17 @@ export function InternLoginForm() {
           </div>
 
           <div className="mp-field">
-            <label htmlFor="intern-name-pass">Full Name (Password)</label>
+            <label htmlFor="intern-name-pass">Password (First Name, lowercase)</label>
             <div style={{ position: "relative" }}>
               <input
                 id="intern-name-pass"
                 name="name"
                 type={showName ? "text" : "password"}
-                placeholder="Enter your registered full name"
+                placeholder="first name in small letters"
                 autoComplete="current-password"
+                autoCapitalize="none"
+                autoCorrect="off"
+                spellCheck={false}
                 value={name}
                 onChange={(e) => {
                   setName(e.target.value);

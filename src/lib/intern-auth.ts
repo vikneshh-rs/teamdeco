@@ -50,18 +50,23 @@ function getInternSessionSecret(): string | null {
   return null;
 }
 
-export function normalizeName(name: string): string {
-  return name.trim().replace(/\s+/g, " ").toLowerCase();
+export function getFirstNamePassword(fullName: string): string {
+  const first = fullName.trim().split(/\s+/)[0] || "";
+  return first.toLowerCase();
 }
 
 export function normalizeInternId(id: string): string {
   return id.trim().toUpperCase();
 }
 
-export function constantTimeNameMatch(input: string, expected: string): boolean {
-  const a = Buffer.from(normalizeName(input));
-  const b = Buffer.from(normalizeName(expected));
-  if (a.length === 0 || a.length !== b.length) return false;
+export function constantTimeFirstNameMatch(
+  inputPassword: string,
+  expectedFullName: string
+): boolean {
+  // Password is strictly the intern's first name in all lowercase letters
+  const a = Buffer.from(inputPassword.trim());
+  const b = Buffer.from(getFirstNamePassword(expectedFullName));
+  if (a.length === 0 || b.length === 0 || a.length !== b.length) return false;
   return crypto.timingSafeEqual(a, b);
 }
 
